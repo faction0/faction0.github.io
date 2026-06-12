@@ -1,0 +1,144 @@
+<html>
+<head>
+
+  <title>faction - mpd-rpc-py</title>
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="res/mpd-rpc-py.css">
+  <link rel="stylesheet" href="res/mpd-rpc-py-mobile.css" media="(max-aspect-ratio: 0.95/1)">
+
+  <meta property="og:title" content="mpd-rpc-py">
+  <meta property="og:description" content="Discord Rich Presence for MPD activity.">
+  <meta property="og:image" content="https://faction.im/res/img/logoless-project.png">
+  <meta property="og:url" content="https://faction.im/mpd-rpc-py">
+  <meta name="theme-color" content="#AAAAAA">
+
+</head>
+
+<body>
+  <div class="main"><div class="main-wrapper">
+    <div class="header">
+      <h1>mpd-rpc-py</h1>
+      <a href="/" class="go-back no-underline"><<< go back</a>
+    </div>
+
+    <div class="section-desc">
+      <p>Display your MPD activity on Discord and make your profile look a little bit less empty</p>
+    </div>
+
+    <div class="section-fancy">
+      <div class="list">
+        <a href="https://codeberg.org/faction/mpd-rpc-py" class="no-underline">
+        <div class="entry">
+          <div class="img-wrapper"><img draggable="false" src="res/ico/codeberg.svg"></div>
+          <p>Source Code</p>
+        </div>
+        </a>
+        
+        <label for="download-toggle" class="download-label">
+          <div class="entry">
+            <div class="img-wrapper"><img draggable="false" src="res/ico/download.svg"></div>
+            <p>Download</p>
+          </div>
+        </label>
+
+      </div>
+      
+      <div class="photo">
+        <img class="dark-content no-invert" draggable="false" src="res/img/mpd-rpc/rpc-dark.png">
+        <img class="light-content no-invert" draggable="false" src="res/img/mpd-rpc/rpc-light.png">
+      </div>
+
+    </div>
+
+    <input type="checkbox" id="download-toggle" class="invisible-input">
+
+    <div class="download-options">
+
+      <input class="invisible-input" type="radio" id="linux" name="download-platform" value="1">
+      <label for="linux" class="download-label">
+        <div class="option">
+            <div class="img-wrapper"><img draggable="false" src="res/ico/linux.svg"></div>
+            <p>Linux</p>
+        </div>
+      </label>
+      
+      <input class="invisible-input" type="radio" id="windows" name="download-platform" value="2">
+      <label for="windows" class="download-label">
+        <div class="option">
+            <div class="img-wrapper"><img draggable="false" src="res/ico/windows.svg"></div>
+            <p>Windows</p>
+        </div>
+      </label>
+
+      <input class="invisible-input" type="radio" id="macos" name="download-platform" value="3">
+      <label for="macos" class="download-label">
+      <div class="option">
+          <div class="img-wrapper"><img draggable="false" src="res/ico/apple.svg"></div>
+          <p>MacOS</p>
+      </div>
+      </label>
+    </div>
+    
+    <div class="mobile-download-option">
+      <input class="invisible-input" type="radio" id="mobile" name="download-platform" value="4">
+      <label for="mobile" class="download-label">
+        <div class="option">
+          <div class="android-svg-wrapper"><img draggable="false" src="res/ico/android.svg"></div>
+          <div class="iphone-svg-wrapper"><img draggable="false" src="res/ico/iphone.svg"></div>
+        </div>
+      </label>
+    </div>
+
+    <!-- <input type="checkbox" id="linux-ìnstructions-toggle" class="linux-checkbox"> -->
+
+    <div class="download-info-wrapper linux-instructions-wrapper">
+      <div class="download-info">
+        <p>If you'd like to build and install from source, you can clone the repo then run the install script for your distro.</p>
+        <div class="code">
+          <p>
+          git clone https://codeberg.org/faction/mpd-rpc-py.git</br>
+          cd mpd-rpc-py/install/linux</br>
+          ls && echo "cd into your distro folder, then run install.sh"
+          </p>
+        </div>
+
+        <div class="pre-builts-divisor"></div>
+        <p>This program does not have a stable release yet, so no packages.</p>
+        
+      </div>
+    </div>
+
+    <div class="download-info-wrapper windows-instructions-wrapper">
+      <div class="download-info">
+        <p>A Windows version is planned, but no advancements on it have been made.</p>
+      </div>
+    </div>
+
+    <div class="download-info-wrapper macos-instructions-wrapper">
+      <div class="download-info">
+        <p>A MacOS version is planned, but no advancements on it have been made.</p>
+      </div>
+    </div>
+
+    <div class="download-info-wrapper mobile-instructions-wrapper">
+      <div class="download-info">
+        <p>There are no plans for porting this to mobile</p>
+      </div>
+    </div>
+
+    <div class="repo-info">
+      <p id="repo-dev">last dev commit made yesterday</p>
+      <p id="repo-stats">0 stars</p>
+    </div>
+
+    <div class="scrollbar-outer">
+      <div class="scrollbar-inner"></div>
+    </div>
+  </div></div>
+
+  <div class="overlays">
+    <a href="/" class="site" draggable="false">https://faction.im</a>
+  </div>
+</body>
+</html>
