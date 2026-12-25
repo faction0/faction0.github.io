@@ -1,0 +1,141 @@
+@import "universal.css";
+
+.header {
+  position: relative;
+  text-align: center;
+  padding-top: 2.3vh;
+}
+
+.header h1 {
+  display: inline-block;
+  margin: 0;
+  padding-bottom: 1.2vh;
+  border-bottom: var(--border-width-thick) solid var(--fore-col);
+  font-size: 3.72vh;
+}
+
+.header .go-back {
+  position: absolute;
+  left: 0;
+  top: 2.3vh;
+  font-size: 2.4vh;
+}
+
+.intro {
+  margin: 2.4vh 5% 0;
+  text-align: center;
+}
+
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1vh;
+  margin-top: 1.5vh;
+  padding: 1vh 2vh;
+  border: var(--border-width-meaty) solid var(--fore-col);
+  font-size: 2.4vh;
+  font-weight: bold;
+}
+
+.source-link img {
+  width: 3vh;
+}
+
+.section {
+  margin: 3vh 3% 0;
+}
+
+.section h2 {
+  width: fit-content;
+  margin: 0 0 1.5vh;
+  padding-bottom: 0.8vh;
+  border-bottom: var(--border-width-thick) solid var(--fore-col);
+  font-size: 3vh;
+}
+
+.section h3 {
+  margin: 0 0 0.8vh;
+  font-size: 2.3vh;
+}
+
+.section p {
+  line-height: 1.45;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2vh;
+}
+
+.feature,
+.build-option {
+  border: var(--border-width) solid var(--fore-col);
+  padding: 1.2vh 1.5vh;
+}
+
+.feature p {
+  margin: 0;
+  font-size: 1.9vh;
+}
+
+code {
+  font-family: 'Adwaita Mono', monospace;
+}
+
+pre {
+  max-width: 100%;
+  margin: 1.2vh 0 0;
+  padding: 1.5vh;
+  overflow-x: auto;
+  background: var(--fore-col);
+  color: var(--back-col);
+  font-size: 1.8vh;
+  line-height: 1.5;
+}
+
+pre code {
+  white-space: pre;
+}
+
+pre::selection,
+pre code::selection {
+  background: var(--fore-col-stronger);
+  color: var(--fore-col);
+}
+
+.widget-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8vh 2vh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.widget-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1vh;
+  padding: 0.8vh 1vh;
+  border-bottom: var(--border-width) solid var(--fore-col);
+  font-size: 1.9vh;
+}
+
+.widget-list li > code {
+  font-weight: bold;
+}
+
+.widget-list li span {
+  text-align: right;
+}
+
+.build-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2vh;
+}
+
+.build-option pre {
+  margin-top: 0;
+}

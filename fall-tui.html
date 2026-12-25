@@ -1,0 +1,135 @@
+<html>
+<head>
+
+  <title>faction - fall-tui</title>
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="res/fall-tui.css">
+  <link rel="stylesheet" href="res/fall-tui-mobile.css" media="(max-aspect-ratio: 0.95/1)">
+
+  <meta property="og:title" content="fall-tui">
+  <meta property="og:description" content="An immediate-mode C++17 terminal UI library for Linux and Windows with broad Unicode support.">
+  <meta property="og:image" content="https://faction.im/res/img/logoless-project.png">
+  <meta property="og:url" content="https://faction.im/fall-tui">
+  <meta name="theme-color" content="#AAAAAA">
+
+</head>
+
+<body>
+  <div class="main"><div class="main-wrapper">
+    <div class="header">
+      <h1>fall-tui</h1>
+      <a href="/" class="go-back no-underline"><<< go back</a>
+    </div>
+
+    <div class="intro">
+      <p>An immediate-mode C++17 terminal UI library for Linux and Windows, with broad Unicode support.</p>
+      <a class="source-link no-underline" href="https://github.com/faction0/fall-tui">
+        <img src="res/ico/github.svg" alt="">
+        <span>Source code on GitHub</span>
+      </a>
+    </div>
+
+    <section class="section" id="features">
+      <h2>features</h2>
+      <div class="features">
+        <article class="feature">
+          <h3>Immediate mode</h3>
+          <p>Build each frame with <code>fat::Begin()</code> and <code>fat::End()</code>; rendering updates changed regions.</p>
+        </article>
+        <article class="feature">
+          <h3>Movable windows</h3>
+          <p>Create floating windows that can be moved, resized, and scrolled.</p>
+        </article>
+        <article class="feature">
+          <h3>Unicode-aware</h3>
+          <p>Layout supports major scripts including Chinese, Japanese, Korean, Cyrillic, and Thai.</p>
+        </article>
+        <article class="feature">
+          <h3>Headless tests</h3>
+          <p>Run the self-contained test suite without a display.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="quick-example">
+      <h2>quick example</h2>
+      <pre><code>#include &lt;chrono&gt;
+#include &lt;thread&gt;
+
+#include "src/fall-tui.hpp"
+
+int main() {
+  fat::Start();
+
+  while (!fat::StopRequested()) {
+    fat::Begin();
+
+    if (fat::BeginWindow(1, "Hello!", {40, 8})) {
+      fat::Text("Hello, terminal!");
+      fat::EndWindow();
+    }
+
+    fat::End();
+    std::this_thread::sleep_for(std::chrono::milliseconds(25));
+  }
+
+  fat::Stop();
+}
+      </code></pre>
+    </section>
+
+    <section class="section" id="widgets">
+      <h2>widgets</h2>
+      <ul class="widget-list">
+        <li><code>Text</code><span>Display text and boxed regions with <code>Rect</code>.</span></li>
+        <li><code>Button</code><span>Click-and-release activation.</span></li>
+        <li><code>Checkbox</code><span>Toggle a bound boolean value.</span></li>
+        <li><code>Slider</code><span>Adjust a bound integer value.</span></li>
+        <li><code>TextInput</code><span>Single-line input with cursor and delete keys.</span></li>
+        <li><code>Dropdown</code><span>Choose an item from a dropdown menu.</span></li>
+        <li><code>Table</code><span>Simple text tables or resizable tables with widgets.</span></li>
+        <li><code>Window</code><span>Floating windows with move, resize, and scroll support.</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="build">
+      <h2>build</h2>
+      <p>Requires CMake 3.16+ and a C++17 compiler.</p>
+      <div class="build-options">
+        <div class="build-option">
+          <h3>Linux</h3>
+          <pre><code>cmake -S . -B build
+cmake --build build
+./tests/run.sh</code></pre>
+        </div>
+        <div class="build-option">
+          <h3>Windows</h3>
+          <pre><code>cmake -S . -B build-win -G Ninja
+cmake --build build-win
+.\tests\run.ps1</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="integrating">
+      <h2>integrating with your project</h2>
+      <p>Add fall-tui as a subdirectory, then link its CMake target:</p>
+      <pre><code>add_subdirectory(libs/fall-tui)
+
+add_executable(my-app main.cpp)
+target_link_libraries(my-app PRIVATE fall-tui)
+target_compile_features(my-app PRIVATE cxx_std_17)</code></pre>
+      <p>Include the public API with <code>#include "src/fall-tui.hpp"</code>.</p>
+    </section>
+
+    <div class="scrollbar-outer">
+      <div class="scrollbar-inner"></div>
+    </div>
+  </div></div>
+
+  <div class="overlays">
+    <a href="/" class="site" draggable="false">https://faction.im</a>
+  </div>
+</body>
+</html>

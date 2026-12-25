@@ -1,0 +1,79 @@
+@import "universal-mobile.css";
+
+.header {
+  padding-top: 1vw;
+}
+
+.header h1 {
+  margin: 0;
+  padding-bottom: 1vw;
+  font-size: 6vw;
+}
+
+.header .go-back {
+  top: 2vw;
+  font-size: 3vw;
+}
+
+.intro {
+  margin: 4vw 0 0;
+}
+
+.source-link {
+  gap: 2vw;
+  margin-top: 3vw;
+  padding: 2vw 4vw;
+  font-size: 4vw;
+}
+
+.source-link img {
+  width: 5vw;
+}
+
+.section {
+  margin: 6vw 0 0;
+}
+
+.section h2 {
+  margin-bottom: 3vw;
+  padding-bottom: 1.5vw;
+  font-size: 5vw;
+}
+
+.section h3 {
+  margin-bottom: 1.5vw;
+  font-size: 4vw;
+}
+
+.section p {
+  line-height: 1.4;
+}
+
+.features,
+.widget-list,
+.build-options {
+  grid-template-columns: 1fr;
+  gap: 2vw;
+}
+
+.feature,
+.build-option {
+  padding: 2vw 3vw;
+}
+
+.feature p {
+  font-size: 3.6vw;
+}
+
+pre {
+  margin-top: 2vw;
+  padding: 3vw;
+  font-size: 3vw;
+  line-height: 1.5;
+}
+
+.widget-list li {
+  gap: 2vw;
+  padding: 1.5vw 2vw;
+  font-size: 3.4vw;
+}
