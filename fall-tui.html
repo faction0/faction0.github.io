@@ -1,0 +1,143 @@
+<html>
+<head>
+
+  <title>faction - fall-tui</title>
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="res/fall-tui.css">
+  <link rel="stylesheet" href="res/fall-tui-mobile.css" media="(max-aspect-ratio: 0.95/1)">
+
+  <meta property="og:title" content="fall-tui">
+  <meta property="og:description" content="An immediate-mode C++17 terminal UI library compatible with Linux and Windows. Quick and simple to integrate and use.">
+  <meta property="og:image" content="https://faction.im/res/img/logoless-project.png">
+  <meta property="og:url" content="https://faction.im/fall-tui">
+  <meta name="theme-color" content="#AAAAAA">
+
+</head>
+
+<body>
+  <div class="main"><div class="main-wrapper">
+    <div class="header">
+      <h1>fall-tui</h1>
+      <a href="/" class="go-back no-underline"><<< go back</a>
+    </div>
+
+    <div class="intro">
+      <p>An immediate-mode C++17 terminal UI library for Linux and Windows, offering an assortment of widgets and support for multiple language scripts.</p>
+      <a class="source-link no-underline" href="https://github.com/faction0/fall-tui">
+        <img src="res/ico/github.svg" alt="">
+        <span>Source code on GitHub</span>
+      </a>
+    </div>
+
+    <section class="section" id="features">
+      <h2>features</h2>
+      <div class="features">
+        <article class="feature">
+          <h3>Immediate mode</h3>
+          <p>Every frame is built from the ground up, and you're given full control over every single one of them.</p>
+        </article>
+        <article class="feature">
+          <h3>Efficient output</h3>
+          <p>Screen contents are only updated when and where a change is detected. Perfect for SSH and other types of remote sessions.</p>
+        </article>
+        <article class="feature">
+          <h3>Windows</h3>
+          <p>Organize widgets within movable and resizable windows that can also be scrolled.</p>
+        </article>
+        <article class="feature">
+          <h3>Input interface</h3>
+          <p>Access every mouse movement and keystroke sent to the terminal between frames and do with them whatever you want.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="quick-example">
+      <h2>quick example</h2>
+      <pre><code>#include &lt;chrono&gt;
+#include &lt;thread&gt;
+
+#include "src/fall-tui.hpp"
+
+int main() {
+  fat::Start();
+
+  while (!fat::StopRequested()) {
+    fat::Begin();
+
+    if (fat::BeginWindow(1, "Hello!", {40, 8})) {
+      fat::Text("Hello, terminal!");
+      fat::EndWindow();
+    }
+
+    fat::End();
+    std::this_thread::sleep_for(std::chrono::milliseconds(25));
+  }
+
+  fat::Stop();
+}
+      </code></pre>
+    </section>
+
+    <section class="section" id="build">
+      <h2>run the demo</h2>
+      <p>Requires CMake 3.16+ and a C++17 compiler. Git is needed just to clone. Select your platform</p>
+      <div class="build-platforms" role="radiogroup" aria-label="Choose your operating system">
+        <input class="build-platform-input" type="radio" id="demo-linux" name="demo-platform" value="linux">
+        <label class="build-platform-label" for="demo-linux">
+          <img src="res/ico/linux.svg" alt="">
+          <span>Linux</span>
+        </label>
+        <input class="build-platform-input" type="radio" id="demo-windows" name="demo-platform" value="windows">
+        <label class="build-platform-label" for="demo-windows">
+          <img src="res/ico/windows.svg" alt="">
+          <span>Windows</span>
+        </label>
+      </div>
+      <div class="build-options">
+        <div class="build-option linux-build-option">
+          <h3>Linux</h3>
+          <pre><code>git clone https://github.com/faction0/fall-tui.git
+cd fall-tui
+cmake -S . -B build
+cmake --build build --target demo
+./build/fall-tui-demo</code></pre>
+        </div>
+        <div class="build-option windows-build-option">
+          <h3>Windows</h3>
+          <pre><code>git clone https://github.com/faction0/fall-tui.git
+dir fall-tui
+cmake -S . -B build-win -G Ninja
+cmake --build build-win --target demo
+.\build\fall-tui-demo.exe</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="integrating">
+      <h2>integrating with your project</h2>
+      <p>Add fall-tui as a subdirectory, then link its CMake target:</p>
+      <pre><code>add_subdirectory(libs/fall-tui)
+
+add_executable(my-app main.cpp)
+target_link_libraries(my-app PRIVATE fall-tui)
+target_compile_features(my-app PRIVATE cxx_std_17)</code></pre>
+    </section>
+
+    <div class="repo-info">
+      <p id="repo-stable">stable: v0.0.0, released today</p>
+      <p id="repo-dev">last dev commit made today</p>
+      <p id="repo-stats">0 stars</p>
+    </div>
+
+    <div class="scrollbar-outer">
+      <div class="scrollbar-inner"></div>
+    </div>
+  </div></div>
+
+  <div class="overlays">
+    <a href="/" class="site" draggable="false">https://faction.im</a>
+  </div>
+</body>
+</html>
