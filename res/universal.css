@@ -91,7 +91,7 @@ a:visited { color: var(--fore-col)          }
   position: absolute; 
   left: 0;
 
-  animation: scroll-progress linear;
+  animation: scroll-progress linear both;
   animation-timeline: scroll(nearest);
 }
 
