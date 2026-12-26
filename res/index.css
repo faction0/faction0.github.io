@@ -136,6 +136,10 @@ h1 {
   }
 }
 
+.project:nth-child(2n + 3 of .project) {
+  margin-top: 3vh;
+}
+
 .project:nth-of-type(even) {
   float:right
 }
