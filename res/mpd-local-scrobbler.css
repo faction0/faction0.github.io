@@ -239,12 +239,12 @@
 
 #debian:checked ~ .debian-install-instructions {
   opacity: 1;
-  max-height: 6vh;
+  max-height: 40vh;
 }
 
 #fedora:checked ~ .fedora-install-instructions {
   opacity: 1;
-  max-height: 6vh;
+  max-height: 40vh;
 }
 
 .linux-distro-instructions {
@@ -289,7 +289,7 @@
 .download-info .code p {
   padding: 2vh;
   line-height: 2.5vh;
-  font-size: 1.8vh;
+  font-size: 1.7vh;
 }
 
 .download-info .code p::selection {
@@ -317,8 +317,4 @@
   background-position: top center;
   background-size: 60% 0.5vh;
   background-repeat: no-repeat;
-}
-
-.repo-info p {
-  margin-top: 1vh;
 }
