@@ -1,5 +1,26 @@
 @import "universal.css";
 
+body {
+  timeline-scope: --fall-tui-scroll;
+}
+
+.main {
+  scroll-timeline-name: --fall-tui-scroll;
+  scroll-timeline-axis: y;
+}
+
+.overlays .scrollbar-outer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.7vh;
+  height: 100%;
+}
+
+.overlays .scrollbar-inner {
+  animation-timeline: --fall-tui-scroll;
+}
+
 .header {
   position: relative;
   text-align: center;
