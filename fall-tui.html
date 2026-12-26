@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="res/fall-tui-mobile.css" media="(max-aspect-ratio: 0.95/1)">
 
   <meta property="og:title" content="fall-tui">
-  <meta property="og:description" content="An immediate-mode C++17 terminal UI library for Linux and Windows with broad Unicode support.">
+  <meta property="og:description" content="An immediate-mode C++17 terminal UI library compatible with Linux and Windows. Quick and simple to integrate and use.">
   <meta property="og:image" content="https://faction.im/res/img/logoless-project.png">
   <meta property="og:url" content="https://faction.im/fall-tui">
   <meta name="theme-color" content="#AAAAAA">
@@ -23,7 +23,7 @@
     </div>
 
     <div class="intro">
-      <p>An immediate-mode C++17 terminal UI library for Linux and Windows, with broad Unicode support.</p>
+      <p>An immediate-mode C++17 terminal UI library for Linux and Windows, offering an assortment of widgets and support for multiple language scripts.</p>
       <a class="source-link no-underline" href="https://github.com/faction0/fall-tui">
         <img src="res/ico/github.svg" alt="">
         <span>Source code on GitHub</span>
@@ -35,20 +35,21 @@
       <div class="features">
         <article class="feature">
           <h3>Immediate mode</h3>
-          <p>Build each frame with <code>fat::Begin()</code> and <code>fat::End()</code>; rendering updates changed regions.</p>
+          <p>Every frame is built from the ground up, and you're given full control over every single one of them.</p>
         </article>
         <article class="feature">
-          <h3>Movable windows</h3>
-          <p>Create floating windows that can be moved, resized, and scrolled.</p>
+          <h3>Efficient output</h3>
+          <p>Screen contents are only updated when and where a change is detected. Perfect for SSH and other types of remote sessions.</p>
         </article>
         <article class="feature">
-          <h3>Unicode-aware</h3>
-          <p>Layout supports major scripts including Chinese, Japanese, Korean, Cyrillic, and Thai.</p>
+          <h3>Windows</h3>
+          <p>Organize widgets within movable and resizable windows that can also be scrolled.</p>
         </article>
         <article class="feature">
-          <h3>Headless tests</h3>
-          <p>Run the self-contained test suite without a display.</p>
+          <h3>Input interface</h3>
+          <p>Access every mouse movement and keystroke sent to the terminal between frames and do with them whatever you want.</p>
         </article>
+
       </div>
     </section>
 
@@ -79,35 +80,37 @@ int main() {
       </code></pre>
     </section>
 
-    <section class="section" id="widgets">
-      <h2>widgets</h2>
-      <ul class="widget-list">
-        <li><code>Text</code><span>Display text and boxed regions with <code>Rect</code>.</span></li>
-        <li><code>Button</code><span>Click-and-release activation.</span></li>
-        <li><code>Checkbox</code><span>Toggle a bound boolean value.</span></li>
-        <li><code>Slider</code><span>Adjust a bound integer value.</span></li>
-        <li><code>TextInput</code><span>Single-line input with cursor and delete keys.</span></li>
-        <li><code>Dropdown</code><span>Choose an item from a dropdown menu.</span></li>
-        <li><code>Table</code><span>Simple text tables or resizable tables with widgets.</span></li>
-        <li><code>Window</code><span>Floating windows with move, resize, and scroll support.</span></li>
-      </ul>
-    </section>
-
     <section class="section" id="build">
-      <h2>build</h2>
-      <p>Requires CMake 3.16+ and a C++17 compiler.</p>
+      <h2>run the demo</h2>
+      <p>Requires CMake 3.16+ and a C++17 compiler. Git is needed just to clone. Select your platform</p>
+      <div class="build-platforms" role="radiogroup" aria-label="Choose your operating system">
+        <input class="build-platform-input" type="radio" id="demo-linux" name="demo-platform" value="linux">
+        <label class="build-platform-label" for="demo-linux">
+          <img src="res/ico/linux.svg" alt="">
+          <span>Linux</span>
+        </label>
+        <input class="build-platform-input" type="radio" id="demo-windows" name="demo-platform" value="windows">
+        <label class="build-platform-label" for="demo-windows">
+          <img src="res/ico/windows.svg" alt="">
+          <span>Windows</span>
+        </label>
+      </div>
       <div class="build-options">
-        <div class="build-option">
+        <div class="build-option linux-build-option">
           <h3>Linux</h3>
-          <pre><code>cmake -S . -B build
-cmake --build build
-./tests/run.sh</code></pre>
+          <pre><code>git clone https://github.com/faction0/fall-tui.git
+cd fall-tui
+cmake -S . -B build
+cmake --build build --target demo
+./build/fall-tui-demo</code></pre>
         </div>
-        <div class="build-option">
+        <div class="build-option windows-build-option">
           <h3>Windows</h3>
-          <pre><code>cmake -S . -B build-win -G Ninja
-cmake --build build-win
-.\tests\run.ps1</code></pre>
+          <pre><code>git clone https://github.com/faction0/fall-tui.git
+dir fall-tui
+cmake -S . -B build-win -G Ninja
+cmake --build build-win --target demo
+.\build\fall-tui-demo.exe</code></pre>
         </div>
       </div>
     </section>
@@ -120,8 +123,13 @@ cmake --build build-win
 add_executable(my-app main.cpp)
 target_link_libraries(my-app PRIVATE fall-tui)
 target_compile_features(my-app PRIVATE cxx_std_17)</code></pre>
-      <p>Include the public API with <code>#include "src/fall-tui.hpp"</code>.</p>
     </section>
+
+    <div class="repo-info">
+      <p id="repo-stable">stable: v0.0.0, released today</p>
+      <p id="repo-dev">last dev commit made today</p>
+      <p id="repo-stats">0 stars</p>
+    </div>
 
     <div class="scrollbar-outer">
       <div class="scrollbar-inner"></div>

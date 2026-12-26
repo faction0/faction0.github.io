@@ -30,7 +30,7 @@
   display: inline-flex;
   align-items: center;
   gap: 1vh;
-  margin-top: 1.5vh;
+  margin-top: 4vh;
   padding: 1vh 2vh;
   border: var(--border-width-meaty) solid var(--fore-col);
   font-size: 2.4vh;
@@ -132,10 +132,88 @@ pre code::selection {
 
 .build-options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 1.2vh;
+  margin-top: 2.7vh
+}
+
+.build-platforms {
+  display: flex;
+  gap: 1.2vh;
+  margin: 1.2vh 0 0;
+}
+
+.build-platform-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.build-platform-label {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 1vh;
+  min-height: 7vh;
+  border: var(--border-width-meaty) solid var(--fore-col);
+  cursor: pointer;
+  font-size: 2.2vh;
+  font-weight: bold;
+}
+
+.build-platform-label img {
+  width: 3.6vh;
+}
+
+.build-platform-input:checked + .build-platform-label {
+  border-style: double;
+}
+
+.build-platform-input:checked + .build-platform-label::after {
+  content: "";
+  position: absolute;
+  bottom: -2vh;
+  left: calc(0px - var(--border-width-meaty));
+  right: calc(0px - var(--border-width-meaty));
+  height: var(--border-width-thick);
+  background-color: var(--fore-col);
+}
+
+.build-platform-input:focus-visible + .build-platform-label {
+  outline: var(--border-width) solid var(--fore-col-stronger);
+  outline-offset: 0.3vh;
+}
+
+.build-option {
+  display: none;
+}
+
+#build:has(#demo-linux:checked) .linux-build-option,
+#build:has(#demo-windows:checked) .windows-build-option {
+  display: block;
 }
 
 .build-option pre {
   margin-top: 0;
+}
+
+.repo-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 2vh;
+  padding-top: 1vh;
+  background-image: linear-gradient(var(--fore-col), var(--fore-col));
+  background-position: top center;
+  background-size: 60% 0.5vh;
+  background-repeat: no-repeat;
+}
+
+.repo-info p {
+  margin-top: 1vh;
 }
