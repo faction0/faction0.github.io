@@ -56,6 +56,30 @@
   gap: 2vw;
 }
 
+.build-platforms {
+  gap: 2vw;
+  margin: 2vw 0 4.5vw;
+}
+
+.build-platform-label {
+  gap: 2vw;
+  min-height: 14vw;
+  font-size: 4vw;
+}
+
+.build-platform-input:checked + .build-platform-label::after {
+  bottom: -3vw;
+}
+
+.build-platform-label img {
+  width: 7vw;
+}
+
+.build-platform-input:focus-visible + .build-platform-label {
+  outline-width: var(--border-width);
+  outline-offset: 1vw;
+}
+
 .feature,
 .build-option {
   padding: 2vw 3vw;
