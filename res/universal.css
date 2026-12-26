@@ -160,3 +160,9 @@ a:visited { color: var(--fore-col)          }
 
 .mobile-element  { display: none  }
 .desktop-element { display: block }
+
+
+.repo-info p {
+  margin-top: 1vh;
+  font-size: 2.1vh
+}

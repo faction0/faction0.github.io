@@ -59,3 +59,7 @@
 
 .mobile-element  { display: block }
 .desktop-element { display: none  }
+
+.repo-info p {
+  font-size: 3.8vw
+}

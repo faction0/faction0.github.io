@@ -132,7 +132,7 @@ p {
 /* ===> Linux / Windows / MacOS / Android || IPhone Buttons <====]II[====> Linux Distro Specific Instructions <=== */
 
 .main:has(#linux:checked) .linux-instructions-wrapper {
-  max-height: 140vw;
+  max-height: 160vw;
 }
 
 #arch:checked ~ .arch-install-instructions {
@@ -142,12 +142,12 @@ p {
 
 #debian:checked ~ .debian-install-instructions {
   opacity: 1;
-  max-height: 14vw;
+  max-height: 80vw;
 }
 
 #fedora:checked ~ .fedora-install-instructions {
   opacity: 1;
-  max-height: 14vw;
+  max-height: 80vw;
 }
 
 /* ===> Linux Distro Specific Instructions <====]II[====> Download Information <=== */
