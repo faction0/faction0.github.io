@@ -1,5 +1,12 @@
 @import "universal-mobile.css";
 
+.overlays .scrollbar-outer {
+  top: 0;
+  right: 0;
+  width: 2%;
+  height: 100%;
+}
+
 .header {
   padding-top: 1vw;
 }
