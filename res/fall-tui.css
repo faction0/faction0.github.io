@@ -234,7 +234,3 @@ pre code::selection {
   background-size: 60% 0.5vh;
   background-repeat: no-repeat;
 }
-
-.repo-info p {
-  margin-top: 1vh;
-}
